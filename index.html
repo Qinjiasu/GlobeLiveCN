@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="GlobeLiveCN · 中国国内广播电台地图" data-title-en="GlobeLiveCN · China radio map">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobeLiveCN · 中国国内广播电台地图</title>
+<meta name="description" content="GlobeLiveCN：一张固定居中的中国地图，点亮 31 座城市，听 127 家国内公开电台。原生 AVPlayer 直连央广、蜻蜓 FM 与各城市电台官方公开流。免费下载，$0.99 终身买断 Pro，无订阅、无账号。">
+<style>
+  :root { --bg:#05070D; --bg2:#0B1421; --card:#0E1622; --card2:#141E2D; --line:rgba(244,236,218,.14);
+          --text:#F4ECDA; --text2:#D6CCB8; --muted:rgba(244,236,218,.52); --accent:#F2A65A; --accent2:#EE7A4C;
+          --sea:#1D425E; --land:#2E6B50; --good:#8ED6A4; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 60px; color:var(--text);
+         background:radial-gradient(1100px 620px at 50% 4%, #16304F 0%, var(--bg2) 38%, var(--bg) 72%);
+         font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+         line-height:1.72; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 0; }
+  .topbar { display:flex; align-items:center; gap:12px; margin-bottom:26px; }
+  .logo { width:52px; height:52px; border-radius:14px; overflow:hidden; border:1px solid rgba(125,210,255,.35);
+          box-shadow:0 10px 30px rgba(0,0,0,.45), 0 0 22px rgba(242,166,90,.18); flex:0 0 auto; }
+  .logo img { width:100%; height:100%; display:block; object-fit:cover; }
+  .brand { font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+  .sub-brand { font-size:12px; color:var(--muted); }
+  .lang { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--text);
+          border-radius:999px; padding:6px 13px; font-size:12px; font-weight:700; cursor:pointer; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; color:var(--accent);
+           background:rgba(242,166,90,.12); border:1px solid rgba(242,166,90,.34); border-radius:999px;
+           padding:3px 12px; margin-bottom:16px; }
+  h1 { font-size:46px; line-height:1.08; margin:0 0 10px; letter-spacing:.2px; font-weight:800; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--text2); font-size:16.5px; margin:0 0 26px; }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile b { display:block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:20px; color:var(--text); }
+  .tile span { font-size:12px; color:var(--muted); }
+  h2 { font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:34px 0 12px; font-weight:800; }
+  ul.features { list-style:none; padding:0; margin:0; }
+  ul.features li { position:relative; padding:11px 0 11px 24px; border-bottom:1px solid rgba(244,236,218,.09);
+                   font-size:14.5px; color:var(--text2); }
+  ul.features li:before { content:""; position:absolute; left:4px; top:19px; width:7px; height:7px; border-radius:50%;
+                          background:var(--good); box-shadow:0 0 10px rgba(142,214,164,.8); }
+  ul.features li b { color:var(--text); font-weight:700; }
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 6px; }
+  .plan { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 17px; }
+  .plan.pro { background:linear-gradient(150deg,#3A2B15,#241A0D 55%,#140F08); border-color:rgba(242,180,95,.35); }
+  .plan h3 { margin:0 0 2px; font-size:17px; }
+  .plan .price { font-size:12.5px; color:var(--muted); margin-bottom:10px; }
+  .plan.pro .price { color:rgba(247,238,221,.72); }
+  .plan ul { margin:0; padding-left:18px; font-size:13.5px; }
+  .plan li { margin:5px 0; }
+  .note { font-size:13px; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:24px 0; }
+  a.card { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px;
+           padding:16px 18px; margin-bottom:10px; color:var(--text); transition:border-color .15s ease; }
+  a.card:hover { border-color:rgba(242,166,90,.55); }
+  a.card strong { display:block; font-size:15px; margin-bottom:3px; }
+  a.card span { font-size:13px; color:var(--muted); }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:16px; font-size:12.5px; color:var(--muted); }
+  footer a { color:var(--accent); text-decoration:none; font-weight:600; }
+  @media (max-width:520px) { .plans { grid-template-columns:1fr; } h1 { font-size:38px; } }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#EFE9DC; --bg2:#DDE6E9; --card:#FFFDF8; --card2:#F5F0E5; --line:rgba(23,33,46,.14);
+            --text:#17212E; --text2:#2B3A4A; --muted:rgba(23,33,46,.58); --accent:#B0463B; --accent2:#C2703C;
+            --sea:#5FB4E8; --land:#58AC5C; --good:#3D8A58; }
+    body { background:radial-gradient(1100px 620px at 50% 4%, #E7F0F2 0%, var(--bg2) 42%, var(--bg) 72%); }
+    .badge { background:rgba(176,70,59,.10); border-color:rgba(176,70,59,.32); }
+    ul.features li { border-bottom-color:rgba(23,33,46,.10); }
+    .plan.pro { background:linear-gradient(150deg,#3A2B15,#241A0D 55%,#140F08); color:#F7EEDD; }
+    .plan.pro .price { color:rgba(247,238,221,.72); }
+    .plan.pro li { color:#F7EEDD; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><img src="icon.png" alt="GlobeLiveCN"></div>
+    <div>
+      <div class="brand">GlobeLiveCN</div>
+      <div class="sub-brand" data-zh="中国地图 · 国内公开电台 · 一触即听" data-en="Map of China · public radio · tap to listen">中国地图 · 国内公开电台 · 一触即听</div>
+    </div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+
+  <span class="badge" data-zh="iOS 17+ · 免账号 · 直连公开源" data-en="iOS 17+ · no account · direct public sources">iOS 17+ · 免账号 · 直连公开源</span>
+
+  <h1>Globe<span>LiveCN</span></h1>
+  <p class="lead" data-zh="一张固定居中的中国地图，点亮 31 座城市，就能听见当地的公开电台。央广总台与全国 127 家国内电台，原生 AVPlayer 直连，锁屏也能接着听。"
+     data-en="A fixed, centred map of China: tap one of 31 cities and hear its public radio station. CNR national channels and 127 stations across China, played straight from each public stream with native AVPlayer — even on the lock screen.">一张固定居中的中国地图，点亮 31 座城市，就能听见当地的公开电台。央广总台与全国 127 家国内电台，原生 AVPlayer 直连，锁屏也能接着听。</p>
+
+  <div class="tiles">
+    <div class="tile"><b>127</b><span data-zh="家国内公开电台" data-en="public stations">家国内公开电台</span></div>
+    <div class="tile"><b>31 · 34</b><span data-zh="座城市 · 个省级轮廓" data-en="cities · provinces">座城市 · 个省级轮廓</span></div>
+    <div class="tile"><b>$0.99</b><span data-zh="终身买断 · 无订阅" data-en="lifetime · no subscription">终身买断 · 无订阅</span></div>
+  </div>
+
+  <h2 data-zh="能做什么" data-en="What it does">能做什么</h2>
+  <ul class="features">
+    <li data-zh="<b>中国地图</b>：34 个省级轮廓与 31 座城市圆点，固定居中、不可缩放拖拽，整体略向左偏给东部沿海留出安全边距；31 座城市名称全部强制显示、零重叠，密集区用短牵引线错位排布。"
+        data-en="<b>The map of China</b>: 34 provincial outlines and 31 city dots, fixed and centred — no zoom or pan — nudged slightly left so the crowded east coast keeps a clear margin; every one of the 31 city names is always shown with zero overlap, using short leader lines where cities cluster."><b>中国地图</b>：34 个省级轮廓与 31 座城市圆点，固定居中、不可缩放拖拽，整体略向左偏给东部沿海留出安全边距；31 座城市名称全部强制显示、零重叠，密集区用短牵引线错位排布。</li>
+    <li data-zh="<b>127 家国内电台直连</b>：央广中国之声、经济之声、音乐之声等 11 个总台频率，北京、上海、广州、深圳、成都、重庆、杭州、南京、武汉、西安等 31 座城市电台，以及香港电台、澳门电台、台北中广等公开流。原生 AVPlayer 直连 HTTPS / HLS / MP3，锁屏与后台也能继续听。"
+        data-en="<b>127 stations, direct</b>: 11 CNR national channels (Voice of China, Business Radio, MusicRadio and more), city stations in Beijing, Shanghai, Guangzhou, Shenzhen, Chengdu, Chongqing, Hangzhou, Nanjing, Wuhan, Xi'an and 21 more cities, plus RTHK, TDM Macau and Taipei BCC public streams. Native AVPlayer streams HTTPS / HLS / MP3 straight from each source, continuing on the lock screen and in the background."><b>127 家国内电台直连</b>：央广中国之声、经济之声、音乐之声等 11 个总台频率，北京、上海、广州、深圳、成都、重庆、杭州、南京、武汉、西安等 31 座城市电台，以及香港电台、澳门电台、台北中广等公开流。原生 AVPlayer 直连 HTTPS / HLS / MP3，锁屏与后台也能继续听。</li>
+    <li data-zh="<b>探索与搜索</b>：按分类（央广 / 城市 / 资讯 / 交通 / 音乐 / 相声评书 / 戏曲 / 怀旧金曲 / 港澳台）与 31 座城市筛选，或直接搜索电台名与城市名。"
+        data-en="<b>Explore &amp; search</b>: filter by category (CNR / Cities / News / Traffic / Music / Crosstalk &amp; stories / Opera / Golden hits / HK · Macau · Taiwan) and by any of the 31 cities, or search station and city names directly."><b>探索与搜索</b>：按分类（央广 / 城市 / 资讯 / 交通 / 音乐 / 相声评书 / 戏曲 / 怀旧金曲 / 港澳台）与 31 座城市筛选，或直接搜索电台名与城市名。</li>
+    <li data-zh="<b>随机漫游</b>：摇一摇骰子，随机换一家国内电台听听看。"
+        data-en="<b>Roam at random</b>: roll the die and jump to a random station anywhere in China."><b>随机漫游</b>：摇一摇骰子，随机换一家国内电台听听看。</li>
+    <li data-zh="<b>收藏夹</b>：免费版最多收 3 家电台，Pro 不限数量，收藏的电台一点即播。"
+        data-en="<b>Favorites</b>: the free plan keeps up to 3 stations; Pro keeps as many as you like, one tap to play."><b>收藏夹</b>：免费版最多收 3 家电台，Pro 不限数量，收藏的电台一点即播。</li>
+    <li data-zh="<b>分享卡</b>：用 ImageRenderer 生成 720×900（免费版，带 @Qgg1688 水印）或 1080×1350（Pro，无水印）的竖版分享卡，地图上标着正在听的城市。分享纯属自愿，绝不用来解锁功能。"
+        data-en="<b>Share cards</b>: ImageRenderer draws a 720×900 card (free, with an @Qgg1688 watermark) or 1080×1350 (Pro, no watermark), with a map of China marking the city you are listening to. Sharing is always voluntary and never unlocks anything."><b>分享卡</b>：用 ImageRenderer 生成 720×900（免费版，带 @Qgg1688 水印）或 1080×1350（Pro，无水印）的竖版分享卡，地图上标着正在听的城市。分享纯属自愿，绝不用来解锁功能。</li>
+    <li data-zh="<b>白天 / 晚上与中英双语</b>：跟随系统或一键切换白天与夜晚；顶部「中 / EN」一键切换中文与 English，不必重启。"
+        data-en="<b>Day / night and two languages</b>: follow the system or switch with one tap; the 中 / EN button in the header flips between Chinese and English instantly."><b>白天 / 晚上与中英双语</b>：跟随系统或一键切换白天与夜晚；顶部「中 / EN」一键切换中文与 English，不必重启。</li>
+    <li data-zh="<b>睡眠定时（Pro）</b>：15 / 30 / 60 分钟后自动停止播放，伴着电台安心入睡。"
+        data-en="<b>Sleep timer (Pro)</b>: playback stops itself after 15 / 30 / 60 minutes — fall asleep to the radio."><b>睡眠定时（Pro）</b>：15 / 30 / 60 分钟后自动停止播放，伴着电台安心入睡。</li>
+  </ul>
+
+  <h2 data-zh="免费版与 Pro" data-en="Free &amp; Pro">免费版与 Pro</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3 data-zh="免费版" data-en="Free">免费版</h3>
+      <div class="price" data-zh="$0（永远）" data-en="$0, forever">$0（永远）</div>
+      <ul>
+        <li data-zh="中国地图与全部 127 家电台" data-en="The map of China and all 127 stations">中国地图与全部 127 家电台</li>
+        <li data-zh="探索、搜索、随机漫游" data-en="Explore, search and random roam">探索、搜索、随机漫游</li>
+        <li data-zh="日夜切换、中英一键切换" data-en="Day/night and one-tap Chinese/English">日夜切换、中英一键切换</li>
+        <li data-zh="最多收藏 3 家电台" data-en="Up to 3 favorite stations">最多收藏 3 家电台</li>
+        <li data-zh="720×900 分享卡（带水印）" data-en="720×900 share card (watermarked)">720×900 分享卡（带水印）</li>
+      </ul>
+    </div>
+    <div class="plan pro">
+      <h3 data-zh="GlobeLiveCN Pro" data-en="GlobeLiveCN Pro">GlobeLiveCN Pro</h3>
+      <div class="price" data-zh="$0.99 终身买断 · 一次付费，永久解锁" data-en="$0.99 lifetime · pay once, keep forever">$0.99 终身买断 · 一次付费，永久解锁</div>
+      <ul>
+        <li data-zh="无限收藏夹 —— 把全国电台都收进你的收藏" data-en="Unlimited favorites — keep every station in the country">无限收藏夹 —— 把全国电台都收进你的收藏</li>
+        <li data-zh="睡眠定时停播（15 / 30 / 60 分钟）" data-en="Sleep timer (15 / 30 / 60 min)">睡眠定时停播（15 / 30 / 60 分钟）</li>
+        <li data-zh="1080×1350 高清无水印分享卡" data-en="1080×1350 HD share card, no watermark">1080×1350 高清无水印分享卡</li>
+        <li data-zh="无订阅、无续费，支持家人共享" data-en="No subscription, family sharing included">无订阅、无续费，支持家人共享</li>
+        <li data-zh="后续版本功能不再收费" data-en="Future features included">后续版本功能不再收费</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note" data-zh="GlobeLiveCN 只是把 iPhone 直接连到各家公开的电台直播流。电台节目与版权归各电台所有，App 不转录、不存储、不二次分发，也不提供任何电视直播。"
+       data-en="GlobeLiveCN simply connects your iPhone directly to public radio streams. Programme rights belong to the respective stations; the app does not record, store or redistribute them, and does not carry television broadcasts.">GlobeLiveCN 只是把 iPhone 直接连到各家公开的电台直播流。电台节目与版权归各电台所有，App 不转录、不存储、不二次分发，也不提供任何电视直播。</div>
+
+  <h2 data-zh="数据来自哪里" data-en="Where the data comes from">数据来自哪里</h2>
+  <ul class="features">
+    <li data-zh="电台：127 家国内公开电台的官方直播流地址。蜻蜓 FM 电台优先直连 HLS，失败时回退 MP3 镜像；央广、澳门、香港电台与台北中广等直连各自公开的 HLS / MP3 流（全部为 https）。"
+        data-en="Stations: official public stream URLs for 127 stations. Qingting FM stations use its HLS stream first with MP3 mirrors as fallback; CNR, Macau, RTHK and Taipei BCC stations connect directly to their public HLS / MP3 streams (all over https).">电台：127 家国内公开电台的官方直播流地址。蜻蜓 FM 电台优先直连 HLS，失败时回退 MP3 镜像；央广、澳门、香港电台与台北中广等直连各自公开的 HLS / MP3 流（全部为 https）。</li>
+    <li data-zh="地图：34 个省级行政区轮廓随 App 离线内置（简化自公开标准边界数据），使用 Albers 等积圆锥投影绘制；不含南海诸岛附图框。"
+        data-en="Map: 34 provincial outlines bundled offline in the app (simplified from public boundary data), drawn with an Albers equal-area conic projection; no South China Sea inset box.">地图：34 个省级行政区轮廓随 App 离线内置（简化自公开标准边界数据），使用 Albers 等积圆锥投影绘制；不含南海诸岛附图框。</li>
+    <li data-zh="电池与网络：没有后台轮询、没有统计 SDK、没有广告；只在播放所选电台时联网。"
+        data-en="Battery &amp; network: no background polling, no analytics SDK, no ads; the app only goes online while playing the station you chose.">电池与网络：没有后台轮询、没有统计 SDK、没有广告；只在播放所选电台时联网。</li>
+  </ul>
+
+  <a class="card" href="privacy-policy.html">
+    <strong data-zh="隐私政策" data-en="Privacy policy">隐私政策</strong>
+    <span data-zh="GlobeLiveCN 收集（以及完全不收集）哪些数据" data-en="What GlobeLiveCN does — and does not — collect">GlobeLiveCN 收集（以及完全不收集）哪些数据</span>
+  </a>
+  <a class="card" href="support.html">
+    <strong data-zh="技术支持" data-en="Technical support">技术支持</strong>
+    <span data-zh="常见问题、Pro 与恢复购买、联系方式" data-en="FAQ, Pro and restore purchases, contact">常见问题、Pro 与恢复购买、联系方式</span>
+  </a>
+  <a class="card" href="https://x.com/Qgg1688">
+    <strong>𝕏 @Qgg1688</strong>
+    <span data-zh="开发者的 X，更新与新应用都在这里" data-en="The maker on X — updates and new apps">开发者的 X，更新与新应用都在这里</span>
+  </a>
+
+  <footer>
+    <span data-zh="© 2026 曹相勤 · GlobeLiveCN 1.0.0" data-en="© 2026 xiangqin cao · GlobeLiveCN 1.0.0">© 2026 曹相勤 · GlobeLiveCN 1.0.0</span> ·
+    <a href="https://x.com/Qgg1688">@Qgg1688</a> ·
+    <a href="mailto:suiyuangege@139.com">suiyuangege@139.com</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('langBtn');
+  function apply(lang) {
+    var key = lang === 'zh' ? 'data-zh' : 'data-en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var value = el.getAttribute(key);
+      if (value !== null) el.innerHTML = value;
+    });
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    var zhTitle = document.documentElement.getAttribute('data-title-zh');
+    var enTitle = document.documentElement.getAttribute('data-title-en');
+    if (zhTitle && enTitle) document.title = lang === 'zh' ? zhTitle : enTitle;
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('globelivecn.lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('globelivecn.lang'); } catch (e) {}
+  apply(saved || 'zh');
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('lang') === 'zh-CN' ? 'en' : 'zh');
+  });
+})();
+</script>
+</body>
+</html>
