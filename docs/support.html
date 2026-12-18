@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="GlobeLiveCN 技术支持 · Support" data-title-en="GlobeLiveCN Support">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobeLiveCN 技术支持 · Support</title>
+<style>
+  :root { --bg:#05070D; --card:#0E1622; --line:rgba(244,236,218,.14); --text:#F4ECDA; --text2:#D6CCB8;
+          --muted:rgba(244,236,218,.52); --accent:#F2A65A; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; line-height:1.78;
+         max-width:720px; margin:0 auto; padding:38px 20px 60px; color:var(--text); background:var(--bg); }
+  .topbar { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+  .logo { width:36px; height:36px; border-radius:10px; overflow:hidden; border:1px solid rgba(125,210,255,.35); }
+  .logo img { width:100%; height:100%; display:block; }
+  .brand { font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+  .lang { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--text);
+          border-radius:999px; padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+  h1 { font-size:29px; font-weight:800; margin:0 0 4px; }
+  h2 { font-size:18px; font-weight:700; margin:26px 0 8px; color:var(--accent); }
+  p, li { font-size:14.5px; color:var(--text2); }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:20px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 16px; margin:10px 0; }
+  summary { font-size:15px; font-weight:700; cursor:pointer; color:var(--text); }
+  details p { margin:8px 0 0; font-size:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:18px 0; }
+  .box strong { color:var(--accent); }
+  a { color:var(--accent); }
+  footer { margin-top:28px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#EFE9DC; --card:#FFFDF8; --line:rgba(23,33,46,.14); --text:#17212E; --text2:#2B3A4A;
+            --muted:rgba(23,33,46,.58); --accent:#B0463B; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo"><img src="icon.png" alt="GlobeLiveCN"></div>
+    <div class="brand">GlobeLiveCN</div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+
+  <h1 data-zh="GlobeLiveCN 技术支持" data-en="GlobeLiveCN Support">GlobeLiveCN 技术支持</h1>
+  <p class="meta" data-zh="中国地图 · 国内公开电台 · 版本 1.0.0 · 开发者 xiangqin cao"
+     data-en="Map of China · public radio · Version 1.0.0 · Developer xiangqin cao">中国地图 · 国内公开电台 · 版本 1.0.0 · 开发者 xiangqin cao</p>
+
+  <div class="box">
+    <p data-zh="<strong>最快的方式：</strong>写邮件到 <a href='mailto:suiyuangege@139.com?subject=GlobeLiveCN%20Feedback'>suiyuangege@139.com</a>，请附上 iPhone 型号、iOS 版本、App 版本（设置页最下方）和一张截图。我通常在 1–2 个工作日内回复。也可以在 𝕏 上找 <a href='https://x.com/Qgg1688'>@Qgg1688</a>。"
+       data-en="<strong>Fastest route:</strong> email <a href='mailto:suiyuangege@139.com?subject=GlobeLiveCN%20Feedback'>suiyuangege@139.com</a> with your iPhone model, iOS version, app version (bottom of Settings) and a screenshot. I usually reply within 1–2 business days. You can also reach <a href='https://x.com/Qgg1688'>@Qgg1688</a> on X."><strong>最快的方式：</strong>写邮件到 <a href='mailto:suiyuangege@139.com?subject=GlobeLiveCN%20Feedback'>suiyuangege@139.com</a>，请附上 iPhone 型号、iOS 版本、App 版本（设置页最下方）和一张截图。我通常在 1–2 个工作日内回复。也可以在 𝕏 上找 <a href='https://x.com/Qgg1688'>@Qgg1688</a>。</p>
+  </div>
+
+  <h2 data-zh="常见问题" data-en="FAQ">常见问题</h2>
+
+  <details>
+    <summary data-zh="点播放没声音、一直转圈怎么办？" data-en="No sound or endless spinner when I press play?">点播放没声音、一直转圈怎么办？</summary>
+    <p data-zh="GlobeLiveCN 用原生 AVPlayer 直连每家电台的公开直播流，并已按「播放」音频会话配置，所以打开 iPhone 侧边静音键不影响出声。蜻蜓 FM 的电台优先连 HLS 流，连不上会自动换 MP3 镜像；一家电台的所有地址都连不上（约 12 秒后）才会停止并提示「连不上这家电台，稍后再试」。若仍没有声音：① 确认手机网络能访问该电台的公开流（个别网络环境会屏蔽部分电台或域名）；② 换一家电台，或换 Wi-Fi / 蜂窝网络再试；③ 检查音量与蓝牙输出设备。"
+       data-en="GlobeLiveCN uses native AVPlayer to connect straight to each station's public stream and uses the playback audio session, so the side mute switch does not silence it. Qingting FM stations try HLS first and fall back to MP3 mirrors automatically; playback stops only when every address fails (after about 12 seconds, with the message 'Can't reach this station — try again'). If you still hear nothing: (1) check that your network can reach that station's public stream (some networks block certain stations or hosts); (2) try another station or switch between Wi-Fi and cellular; (3) check volume and the Bluetooth output device.">GlobeLiveCN 用原生 AVPlayer 直连每家电台的公开直播流，并已按「播放」音频会话配置，所以打开 iPhone 侧边静音键不影响出声。蜻蜓 FM 的电台优先连 HLS 流，连不上会自动换 MP3 镜像；一家电台的所有地址都连不上（约 12 秒后）才会停止并提示「连不上这家电台，稍后再试」。若仍没有声音：① 确认手机网络能访问该电台的公开流（个别网络环境会屏蔽部分电台或域名）；② 换一家电台，或换 Wi-Fi / 蜂窝网络再试；③ 检查音量与蓝牙输出设备。</p>
+  </details>
+
+  <details>
+    <summary data-zh="怎么找到想听的电台？" data-en="How do I find a station?">怎么找到想听的电台？</summary>
+    <p data-zh="三种方式：① 直接点地图上的城市圆点（命中半径 42pt），连点同一座城市会循环切换它名下的电台；② 点「探索国内电台」，按分类与 31 座城市筛选，或直接搜索电台名、城市名；③ 点左侧骰子按钮随机漫游。"
+       data-en="Three ways: (1) tap a city dot on the map directly (42 pt hit radius); tapping the same city again cycles through its stations; (2) tap Explore stations to filter by category and any of the 31 cities, or search station and city names; (3) tap the dice button for a random roam.">三种方式：① 直接点地图上的城市圆点（命中半径 42pt），连点同一座城市会循环切换它名下的电台；② 点「探索国内电台」，按分类与 31 座城市筛选，或直接搜索电台名、城市名；③ 点左侧骰子按钮随机漫游。</p>
+  </details>
+
+  <details>
+    <summary data-zh="地图能放大或拖动吗？为什么名字都挤在一起？" data-en="Can I zoom or pan the map? Why do labels sit far from their dots?">地图能放大或拖动吗？为什么名字都挤在一起？</summary>
+    <p data-zh="地图是固定居中、不可缩放也不可拖动，这样每次打开都是同一张清楚的中国全图。31 座城市名称全部强制显示、互不重叠：北京、上海、苏州、南京、杭州、香港、澳门、台北等密集区的名字会自动向外错位，并画一条细牵引线指回自己的城市圆点。点按城市圆点而不是文字来切换电台。"
+       data-en="The map is fixed and centred — it never zooms or pans — so every time you open the app you see the same clear map of China. All 31 city names are always shown with no overlap: in crowded areas such as Beijing, Shanghai, Suzhou, Nanjing, Hangzhou, Hong Kong, Macau and Taipei, labels fan outwards with a thin leader line pointing back to their own dot. Tap the city dot, not the text, to switch stations.">地图是固定居中、不可缩放也不可拖动，这样每次打开都是同一张清楚的中国全图。31 座城市名称全部强制显示、互不重叠：北京、上海、苏州、南京、杭州、香港、澳门、台北等密集区的名字会自动向外错位，并画一条细牵引线指回自己的城市圆点。点按城市圆点而不是文字来切换电台。</p>
+  </details>
+
+  <details>
+    <summary data-zh="免费版和 Pro 的差别？" data-en="What's the difference between Free and Pro?">免费版和 Pro 的差别？</summary>
+    <p data-zh="免费版永久开放：中国地图、全部 127 家国内公开电台、探索与搜索、随机漫游、日夜切换、中英一键切换，以及最多 3 家收藏电台和带水印的 720×900 分享卡。<br>Pro（$0.99 / 国区 ¥8.00，非消耗型终身买断，支持家人共享）解锁：无限收藏夹、15 / 30 / 60 分钟睡眠定时停播、1080×1350 高清无水印分享卡。一次付费，后续版本功能不再收费。"
+       data-en="Free forever: the map of China, all 127 public stations, explore and search, random roam, day/night, one-tap Chinese/English, up to 3 favorite stations and the watermarked 720×900 share card.<br>Pro ($0.99 non-consumable lifetime purchase, family sharing supported) unlocks: unlimited favorites, a 15 / 30 / 60-minute sleep timer and the 1080×1350 HD share card with no watermark. Pay once; future features are included.">免费版永久开放：中国地图、全部 127 家国内公开电台、探索与搜索、随机漫游、日夜切换、中英一键切换，以及最多 3 家收藏电台和带水印的 720×900 分享卡。<br>Pro（$0.99 / 国区 ¥8.00，非消耗型终身买断，支持家人共享）解锁：无限收藏夹、15 / 30 / 60 分钟睡眠定时停播、1080×1350 高清无水印分享卡。一次付费，后续版本功能不再收费。</p>
+  </details>
+
+  <details>
+    <summary data-zh="怎么恢复购买？" data-en="How do I restore my purchase?">怎么恢复购买？</summary>
+    <p data-zh="在设置页点「GlobeLiveCN Pro」或在付费墙底部点「恢复购买」，用当初购买的同一个 Apple ID 登录即可。一次购买，同一 Apple ID 下的设备都能恢复；开启家人共享后家人也能使用。"
+       data-en="Tap GlobeLiveCN Pro in Settings or Restore purchase at the bottom of the paywall, signed in with the same Apple ID you bought with. One purchase restores on every device with that Apple ID, and family members can use it with Family Sharing.">在设置页点「GlobeLiveCN Pro」或在付费墙底部点「恢复购买」，用当初购买的同一个 Apple ID 登录即可。一次购买，同一 Apple ID 下的设备都能恢复；开启家人共享后家人也能使用。</p>
+  </details>
+
+  <details>
+    <summary data-zh="退款怎么办？" data-en="How do refunds work?">退款怎么办？</summary>
+    <p data-zh="内购由 Apple 处理，退款请到 <a href='https://reportaproblem.apple.com'>reportaproblem.apple.com</a> 提交。退款成功后 Pro 会在下次校验时自动失效。"
+       data-en="Purchases are handled by Apple; request a refund at <a href='https://reportaproblem.apple.com'>reportaproblem.apple.com</a>. Once approved, Pro lapses on the next entitlement check.">内购由 Apple 处理，退款请到 <a href='https://reportaproblem.apple.com'>reportaproblem.apple.com</a> 提交。退款成功后 Pro 会在下次校验时自动失效。</p>
+  </details>
+
+  <details>
+    <summary data-zh="怎么切换中英文、白天 / 晚上？" data-en="How do I switch languages or day/night?">怎么切换中英文、白天 / 晚上？</summary>
+    <p data-zh="顶栏的「中 / EN」按钮一键切换中文与 English，不必重启；设置页的「语言」一行也能切换。白天 / 晚上可在顶栏点 ☀️ / 🌙 一键切换，或在设置页选择跟随系统 / 白天 / 晚上。"
+       data-en="The 中 / EN button in the header flips between Chinese and English instantly — no restart needed — and the Language row in Settings does the same. Day/night switches with one tap on ☀️ / 🌙 in the header, or choose Follow system / Day / Night in Settings.">顶栏的「中 / EN」按钮一键切换中文与 English，不必重启；设置页的「语言」一行也能切换。白天 / 晚上可在顶栏点 ☀️ / 🌙 一键切换，或在设置页选择跟随系统 / 白天 / 晚上。</p>
+  </details>
+
+  <details>
+    <summary data-zh="需要注册账号吗？会收集我的信息吗？" data-en="Do I need an account? Is my data collected?">需要注册账号吗？会收集我的信息吗？</summary>
+    <p data-zh="不需要账号，也不需要登录。GlobeLiveCN 没有服务器、没有统计 SDK，收藏、外观与语言只保存在本机。详情见<a href='privacy-policy.html'>隐私政策</a>。"
+       data-en="No account and no sign-in. GlobeLiveCN has no server and no analytics SDK; favorites, appearance and language stay on this iPhone. Details in the <a href='privacy-policy.html'>privacy policy</a>.">不需要账号，也不需要登录。GlobeLiveCN 没有服务器、没有统计 SDK，收藏、外观与语言只保存在本机。详情见<a href='privacy-policy.html'>隐私政策</a>。</p>
+  </details>
+
+  <details>
+    <summary data-zh="有没有电视直播？电台为什么偶尔听不了？" data-en="Is there TV? Why is a station sometimes unavailable?">有没有电视直播？电台为什么偶尔听不了？</summary>
+    <p data-zh="GlobeLiveCN 只收录公开的国内音频电台直播流，不提供电视直播。电台直播流由各电台与平台维护，偶尔会维护、换地址或在你所在的网络被拦截；换一家电台或稍后再试即可。App 会记住你上次听的电台，下次打开接着播。"
+       data-en="GlobeLiveCN only includes public Chinese radio audio streams, not television. Streams are maintained by stations and platforms and may occasionally be under maintenance, move, or be blocked on your network — try another station or come back later. The app remembers your last station and picks it up next time.">GlobeLiveCN 只收录公开的国内音频电台直播流，不提供电视直播。电台直播流由各电台与平台维护，偶尔会维护、换地址或在你所在的网络被拦截；换一家电台或稍后再试即可。App 会记住你上次听的电台，下次打开接着播。</p>
+  </details>
+
+  <h2 data-zh="隐私" data-en="Privacy">隐私</h2>
+  <p data-zh="GlobeLiveCN 没有账号、没有服务器、没有分析 SDK，偏好只存在本机。细节见<a href='privacy-policy.html'>隐私政策</a>。"
+     data-en="GlobeLiveCN has no account, no server and no analytics SDK; preferences stay on-device. Details in the <a href='privacy-policy.html'>privacy policy</a>.">GlobeLiveCN 没有账号、没有服务器、没有分析 SDK，偏好只存在本机。细节见<a href='privacy-policy.html'>隐私政策</a>。</p>
+
+  <footer>
+    <span data-zh="© 2026 曹相勤 · " data-en="© 2026 xiangqin cao · ">© 2026 曹相勤 · </span>
+    <a href="index.html" data-zh="返回首页" data-en="Home">返回首页</a> ·
+    <a href="privacy-policy.html" data-zh="隐私政策" data-en="Privacy policy">隐私政策</a>
+  </footer>
+<script>
+(function () {
+  var btn = document.getElementById('langBtn');
+  function apply(lang) {
+    var key = lang === 'zh' ? 'data-zh' : 'data-en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var value = el.getAttribute(key);
+      if (value !== null) el.innerHTML = value;
+    });
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    var zhTitle = document.documentElement.getAttribute('data-title-zh');
+    var enTitle = document.documentElement.getAttribute('data-title-en');
+    if (zhTitle && enTitle) document.title = lang === 'zh' ? zhTitle : enTitle;
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('globelivecn.lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('globelivecn.lang'); } catch (e) {}
+  apply(saved || 'zh');
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('lang') === 'zh-CN' ? 'en' : 'zh');
+  });
+})();
+</script>
+</body>
+</html>
