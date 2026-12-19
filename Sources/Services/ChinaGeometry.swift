@@ -98,13 +98,17 @@ enum ChinaGeometry {
         }
 
         // 每 10° 一条淡经纬网（与 Mini-App 相同范围）。
+        //
+        // 注意：这里只能用局部的 norm(albers(...)) 换算，绝不能调用 normalized(lng:lat:)。
+        // normalized 会读取 `ChinaGeometry.data`，而 data 此刻正是由 load() 初始化的
+        // static let；重入 swift_once / dispatch_once 会在启动首帧直接崩溃（EXC_BAD_INSTRUCTION）。
         var graticule: [[CGPoint]] = []
         var lng: Double = 80
         while lng <= 140 {
             var line: [CGPoint] = []
             var lat: Double = 14
             while lat <= 56 {
-                line.append(normalized(lng: lng, lat: lat))
+                line.append(norm(albers(lng: lng, lat: lat)))
                 lat += 1
             }
             graticule.append(line)
@@ -115,7 +119,7 @@ enum ChinaGeometry {
             var line: [CGPoint] = []
             var lng2: Double = 70
             while lng2 <= 145 {
-                line.append(normalized(lng: lng2, lat: lat))
+                line.append(norm(albers(lng: lng2, lat: lat)))
                 lng2 += 1
             }
             graticule.append(line)
